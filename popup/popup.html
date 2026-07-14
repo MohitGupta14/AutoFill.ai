@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Auto-Apply</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <div class="logo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>AI Auto-Apply</h1>
+      </div>
+      <div class="status-dot" id="status-dot"></div>
+    </header>
+
+    <div class="quick-actions">
+      <button class="action-btn primary" id="btn-detect">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Detect Fields
+      </button>
+      <button class="action-btn success" id="btn-fill" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+        Auto-Fill
+      </button>
+      <button class="action-btn secondary" id="btn-cover">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Cover Letter
+      </button>
+    </div>
+
+    <div class="status-bar" id="status-bar">
+      <span id="status-text">Ready</span>
+    </div>
+
+    <div class="fields-preview" id="fields-preview" style="display:none;">
+      <h3>Detected Fields</h3>
+      <div id="fields-list"></div>
+    </div>
+
+    <div class="cover-preview" id="cover-preview" style="display:none;">
+      <h3>Cover Letter</h3>
+      <div id="cover-text"></div>
+      <button class="action-btn small" id="btn-copy-cover">Copy</button>
+    </div>
+
+    <footer class="popup-footer">
+      <button class="link-btn" id="btn-settings">Settings</button>
+      <span class="version">v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

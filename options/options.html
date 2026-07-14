@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Auto-Apply Settings</title>
+  <link rel="stylesheet" href="options.css">
+  <script src="../lib/pdf.min.js"></script>
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <div class="header-left">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#e94560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 17L12 22L22 17" stroke="#e94560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12L12 17L22 12" stroke="#e94560" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h1>AI Auto-Apply</h1>
+          <p>Configure your profile and settings</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="save-status" id="save-status"></span>
+      </div>
+    </header>
+
+    <nav class="tabs" id="main-tabs">
+      <button class="tab active" data-tab="resume">Resume</button>
+      <button class="tab" data-tab="personal">Personal</button>
+      <button class="tab" data-tab="links">Links</button>
+      <button class="tab" data-tab="education">Education</button>
+      <button class="tab" data-tab="experience">Experience</button>
+      <button class="tab" data-tab="skills">Skills</button>
+      <button class="tab" data-tab="projects">Projects</button>
+      <button class="tab" data-tab="work">Work Auth</button>
+      <button class="tab" data-tab="compensation">Compensation</button>
+      <button class="tab" data-tab="sde">SDE Skills</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <main class="tab-content">
+      <!-- Resume Tab -->
+      <section class="tab-panel active" id="tab-resume">
+        <h2>Resume Parser</h2>
+        <p class="description">Upload or paste your resume. AI will extract your profile data automatically.</p>
+        <div class="upload-zone" id="upload-zone">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <p>Drop a <strong>.txt</strong> or <strong>.pdf</strong> resume file here</p>
+        </div>
+        <div class="form-group">
+          <label for="resume-text">Resume Text</label>
+          <textarea id="resume-text" rows="15" placeholder="Paste your resume content here..."></textarea>
+        </div>
+        <div class="file-info" id="file-info" style="display:none;">
+          <span id="file-name"></span>
+          <button class="btn btn-secondary btn-sm" id="btn-clear-file">Clear</button>
+        </div>
+        <button class="btn btn-primary" id="btn-parse-resume">Parse with AI</button>
+        <div class="parse-status" id="parse-status" style="display:none;"></div>
+      </section>
+
+      <!-- Personal Tab -->
+      <section class="tab-panel" id="tab-personal">
+        <h2>Personal Information</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" placeholder="John">
+          </div>
+          <div class="form-group">
+            <label for="middleName">Middle Name</label>
+            <input type="text" id="middleName" placeholder="M.">
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" placeholder="Doe">
+          </div>
+          <div class="form-group">
+            <label for="preferredName">Preferred Name</label>
+            <input type="text" id="preferredName" placeholder="Johnny">
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="john@example.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input type="tel" id="phone" placeholder="9876543210">
+          </div>
+          <div class="form-group">
+            <label for="countryCode">Country Code</label>
+            <input type="text" id="countryCode" placeholder="+91">
+          </div>
+          <div class="form-group">
+            <label for="currentLocation">Current Location</label>
+            <input type="text" id="currentLocation" placeholder="Bengaluru, India">
+          </div>
+          <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" placeholder="Bengaluru">
+          </div>
+          <div class="form-group">
+            <label for="state">State</label>
+            <input type="text" id="state" placeholder="Karnataka">
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <input type="text" id="country" placeholder="India">
+          </div>
+          <div class="form-group">
+            <label for="zipCode">ZIP Code</label>
+            <input type="text" id="zipCode" placeholder="560001">
+          </div>
+          <div class="form-group full-width">
+            <label for="currentAddress">Current Address</label>
+            <input type="text" id="currentAddress" placeholder="123 Main St, City, State">
+          </div>
+          <div class="form-group">
+            <label for="nationality">Nationality</label>
+            <input type="text" id="nationality" placeholder="Indian">
+          </div>
+          <div class="form-group">
+            <label for="dateOfBirth">Date of Birth</label>
+            <input type="date" id="dateOfBirth">
+          </div>
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender">
+              <option value="">Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Non-binary">Non-binary</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pronouns">Pronouns</label>
+            <select id="pronouns">
+              <option value="">Select</option>
+              <option value="He/Him">He/Him</option>
+              <option value="She/Her">She/Her</option>
+              <option value="They/Them">They/Them</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="veteranStatus">Veteran Status</label>
+            <select id="veteranStatus">
+              <option value="">Select</option>
+              <option value="I am not a veteran">I am not a veteran</option>
+              <option value="I am a veteran">I am a veteran</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="disabilityStatus">Disability Status</label>
+            <select id="disabilityStatus">
+              <option value="">Select</option>
+              <option value="Yes, I have a disability">Yes</option>
+              <option value="No, I do not have a disability">No</option>
+              <option value="Prefer not to say">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ethnicityRace">Ethnicity/Race</label>
+            <input type="text" id="ethnicityRace" placeholder="Optional">
+          </div>
+        </div>
+        <div class="form-group full-width">
+          <label for="summary">Professional Summary</label>
+          <textarea id="summary" rows="4" placeholder="Brief professional summary..."></textarea>
+        </div>
+      </section>
+
+      <!-- Links Tab -->
+      <section class="tab-panel" id="tab-links">
+        <h2>Online Profiles</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="linkedinUrl">LinkedIn URL</label>
+            <input type="url" id="linkedinUrl" placeholder="https://linkedin.com/in/...">
+          </div>
+          <div class="form-group">
+            <label for="githubUrl">GitHub URL</label>
+            <input type="url" id="githubUrl" placeholder="https://github.com/...">
+          </div>
+          <div class="form-group">
+            <label for="portfolioUrl">Portfolio URL</label>
+            <input type="url" id="portfolioUrl" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label for="personalWebsite">Personal Website</label>
+            <input type="url" id="personalWebsite" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label for="leetcodeProfile">LeetCode Profile</label>
+            <input type="text" id="leetcodeProfile" placeholder="https://leetcode.com/...">
+          </div>
+          <div class="form-group">
+            <label for="codeforcesProfile">Codeforces Profile</label>
+            <input type="text" id="codeforcesProfile" placeholder="https://codeforces.com/...">
+          </div>
+          <div class="form-group">
+            <label for="hackerrankProfile">HackerRank Profile</label>
+            <input type="text" id="hackerrankProfile" placeholder="https://hackerrank.com/...">
+          </div>
+          <div class="form-group">
+            <label for="stackoverflowProfile">Stack Overflow Profile</label>
+            <input type="text" id="stackoverflowProfile" placeholder="https://stackoverflow.com/...">
+          </div>
+          <div class="form-group">
+            <label for="kaggleProfile">Kaggle Profile</label>
+            <input type="text" id="kaggleProfile" placeholder="https://kaggle.com/...">
+          </div>
+          <div class="form-group">
+            <label for="medium">Medium</label>
+            <input type="text" id="medium" placeholder="https://medium.com/...">
+          </div>
+          <div class="form-group">
+            <label for="devto">Dev.to</label>
+            <input type="text" id="devto" placeholder="https://dev.to/...">
+          </div>
+          <div class="form-group">
+            <label for="twitter">X (Twitter)</label>
+            <input type="text" id="twitter" placeholder="https://x.com/...">
+          </div>
+          <div class="form-group">
+            <label for="youtube">YouTube</label>
+            <input type="text" id="youtube" placeholder="https://youtube.com/...">
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Tab -->
+      <section class="tab-panel" id="tab-education">
+        <h2>Education</h2>
+        <div id="education-list"></div>
+        <button class="btn btn-secondary" id="btn-add-education">+ Add Education</button>
+      </section>
+
+      <!-- Experience Tab -->
+      <section class="tab-panel" id="tab-experience">
+        <h2>Work Experience</h2>
+        <div id="experience-list"></div>
+        <button class="btn btn-secondary" id="btn-add-experience">+ Add Experience</button>
+      </section>
+
+      <!-- Skills Tab -->
+      <section class="tab-panel" id="tab-skills">
+        <h2>Skills</h2>
+        <div class="form-group">
+          <label for="skills-input">Add Skills (press Enter or comma to add)</label>
+          <input type="text" id="skills-input" placeholder="JavaScript, React, Python...">
+          <div class="tags-container" id="skills-tags"></div>
+        </div>
+        <h3>Detailed Skills</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Frameworks</label><input type="text" class="skill-detail" data-key="frameworks" placeholder="React, Vue, Angular..."></div>
+          <div class="form-group"><label>Libraries</label><input type="text" class="skill-detail" data-key="libraries" placeholder="Redux, Lodash..."></div>
+          <div class="form-group"><label>Databases</label><input type="text" class="skill-detail" data-key="databases" placeholder="PostgreSQL, MongoDB..."></div>
+          <div class="form-group"><label>Cloud Platforms</label><input type="text" class="skill-detail" data-key="cloudPlatforms" placeholder="AWS, GCP, Azure..."></div>
+          <div class="form-group"><label>DevOps Tools</label><input type="text" class="skill-detail" data-key="devOpsTools" placeholder="Docker, K8s, CI/CD..."></div>
+          <div class="form-group"><label>Operating Systems</label><input type="text" class="skill-detail" data-key="operatingSystems" placeholder="Linux, macOS..."></div>
+          <div class="form-group"><label>Version Control</label><input type="text" class="skill-detail" data-key="versionControl" placeholder="Git, GitHub..."></div>
+          <div class="form-group"><label>AI/ML Skills</label><input type="text" class="skill-detail" data-key="aiMlSkills" placeholder="TensorFlow, PyTorch..."></div>
+          <div class="form-group"><label>Testing</label><input type="text" class="skill-detail" data-key="testing" placeholder="Jest, Cypress..."></div>
+          <div class="form-group"><label>Mobile Development</label><input type="text" class="skill-detail" data-key="mobile" placeholder="React Native, Flutter..."></div>
+          <div class="form-group"><label>Data Engineering</label><input type="text" class="skill-detail" data-key="dataEngineering" placeholder="Spark, Airflow..."></div>
+          <div class="form-group"><label>Data Science</label><input type="text" class="skill-detail" data-key="dataScience" placeholder="Pandas, Scikit-learn..."></div>
+          <div class="form-group"><label>Soft Skills</label><input type="text" class="skill-detail" data-key="softSkills" placeholder="Leadership, Communication..."></div>
+          <div class="form-group"><label>Spoken Languages</label><input type="text" class="skill-detail" data-key="spokenLanguages" placeholder="English, Hindi..."></div>
+        </div>
+      </section>
+
+      <!-- Projects Tab -->
+      <section class="tab-panel" id="tab-projects">
+        <h2>Projects</h2>
+        <div id="projects-list"></div>
+        <button class="btn btn-secondary" id="btn-add-project">+ Add Project</button>
+      </section>
+
+      <!-- Work Authorization Tab -->
+      <section class="tab-panel" id="tab-work">
+        <h2>Work Authorization & Relocation</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Citizenship</label>
+            <input type="text" id="citizenship" placeholder="Indian">
+          </div>
+          <div class="form-group">
+            <label>Country of Work Authorization</label>
+            <input type="text" id="workAuthCountry" placeholder="India">
+          </div>
+          <div class="form-group">
+            <label>Authorized to Work</label>
+            <select id="authorizedToWork">
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+              <option value="Requires Sponsorship">Requires Sponsorship</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Require Visa Sponsorship</label>
+            <select id="requireSponsorship">
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Visa Type</label>
+            <input type="text" id="visaType" placeholder="H1-B, F1-OPT, Green Card...">
+          </div>
+          <div class="form-group">
+            <label>Visa Expiry</label>
+            <input type="text" id="visaExpiry" placeholder="MM/YYYY">
+          </div>
+          <div class="form-group">
+            <label>Security Clearance</label>
+            <select id="securityClearance">
+              <option value="">Select</option>
+              <option value="None">None</option>
+              <option value="Eligible for Clearance">Eligible</option>
+              <option value="Active Clearance">Active</option>
+            </select>
+          </div>
+        </div>
+
+        <h3>Relocation & Availability</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Willing to Relocate</label>
+            <select id="willingToRelocate">
+              <option value="">Select</option>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Locations</label>
+            <input type="text" id="preferredLocations" placeholder="Bengaluru, Remote...">
+          </div>
+          <div class="form-group">
+            <label>Notice Period</label>
+            <input type="text" id="noticePeriod" placeholder="30 days, Immediate...">
+          </div>
+          <div class="form-group">
+            <label>Earliest Joining Date</label>
+            <input type="text" id="earliestJoiningDate" placeholder="Immediately, Jan 2025...">
+          </div>
+          <div class="form-group">
+            <label>Total Experience (years)</label>
+            <input type="text" id="totalExperience" placeholder="5">
+          </div>
+          <div class="form-group">
+            <label>Relevant Experience (years)</label>
+            <input type="text" id="relevantExperience" placeholder="3">
+          </div>
+          <div class="form-group">
+            <label>Timezone</label>
+            <input type="text" id="timezone" placeholder="IST, PST...">
+          </div>
+          <div class="form-group">
+            <label>Languages Spoken</label>
+            <input type="text" id="languagesSpoken" placeholder="English, Hindi...">
+          </div>
+        </div>
+      </section>
+
+      <!-- Compensation Tab -->
+      <section class="tab-panel" id="tab-compensation">
+        <h2>Compensation</h2>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Current CTC / Salary</label>
+            <input type="text" id="currentCTC" placeholder="e.g., 15 LPA / 80000">
+          </div>
+          <div class="form-group">
+            <label>Expected CTC / Salary</label>
+            <input type="text" id="expectedCTC" placeholder="e.g., 20 LPA / 120000">
+          </div>
+          <div class="form-group">
+            <label>Current Base Salary</label>
+            <input type="text" id="currentBaseSalary" placeholder="e.g., 70000">
+          </div>
+          <div class="form-group">
+            <label>Bonus</label>
+            <input type="text" id="bonus" placeholder="e.g., 10%">
+          </div>
+          <div class="form-group">
+            <label>Equity / RSU</label>
+            <input type="text" id="equity" placeholder="e.g., 5000 RSUs/year">
+          </div>
+          <div class="form-group">
+            <label>Salary Currency</label>
+            <select id="salaryCurrency">
+              <option value="">Select</option>
+              <option value="INR">INR</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="CAD">CAD</option>
+              <option value="AUD">AUD</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- SDE Skills Tab -->
+      <section class="tab-panel" id="tab-sde">
+        <h2>SDE Experience (Years)</h2>
+        <p class="description">Fill in years of experience for technologies. Used for "Years of X" fields in applications.</p>
+        <div class="form-grid">
+          <div class="form-group"><label>Java</label><input type="text" class="sde-field" data-key="yearsJava" placeholder="e.g., 3"></div>
+          <div class="form-group"><label>Python</label><input type="text" class="sde-field" data-key="yearsPython" placeholder="e.g., 4"></div>
+          <div class="form-group"><label>C++</label><input type="text" class="sde-field" data-key="yearsCpp" placeholder="e.g., 2"></div>
+          <div class="form-group"><label>JavaScript</label><input type="text" class="sde-field" data-key="yearsJavascript" placeholder="e.g., 5"></div>
+          <div class="form-group"><label>React</label><input type="text" class="sde-field" data-key="yearsReact" placeholder="e.g., 3"></div>
+          <div class="form-group"><label>Node.js</label><input type="text" class="sde-field" data-key="yearsNodejs" placeholder="e.g., 2"></div>
+          <div class="form-group"><label>Spring Boot</label><input type="text" class="sde-field" data-key="yearsSpringBoot" placeholder="e.g., 3"></div>
+          <div class="form-group"><label>AWS</label><input type="text" class="sde-field" data-key="yearsAws" placeholder="e.g., 2"></div>
+          <div class="form-group"><label>Kubernetes</label><input type="text" class="sde-field" data-key="yearsKubernetes" placeholder="e.g., 1"></div>
+          <div class="form-group"><label>Docker</label><input type="text" class="sde-field" data-key="yearsDocker" placeholder="e.g., 2"></div>
+          <div class="form-group"><label>SQL</label><input type="text" class="sde-field" data-key="yearsSql" placeholder="e.g., 4"></div>
+          <div class="form-group"><label>System Design</label><input type="text" class="sde-field" data-key="yearsSystemDesign" placeholder="e.g., 2"></div>
+        </div>
+
+        <h3>Technical Experience (Yes/No)</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Microservices</label><select class="sde-field" data-key="expMicroservices"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div class="form-group"><label>Distributed Systems</label><select class="sde-field" data-key="expDistributedSystems"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div class="form-group"><label>REST APIs</label><select class="sde-field" data-key="expRestApis"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div class="form-group"><label>GraphQL</label><select class="sde-field" data-key="expGraphql"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div class="form-group"><label>CI/CD</label><select class="sde-field" data-key="expCicd"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div class="form-group"><label>Terraform</label><select class="sde-field" data-key="expTerraform"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div class="form-group"><label>Kafka</label><select class="sde-field" data-key="expKafka"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+          <div class="form-group"><label>Agile/Scrum</label><select class="sde-field" data-key="expAgile"><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+        </div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section class="tab-panel" id="tab-settings">
+        <h2>Settings</h2>
+        <div class="form-group">
+          <label for="api-key">Groq API Key *</label>
+          <input type="password" id="api-key" placeholder="gsk_...">
+          <p class="hint">Get your free API key from <a href="https://console.groq.com" target="_blank">console.groq.com</a></p>
+        </div>
+        <div class="toggle-group">
+          <label class="toggle">
+            <input type="checkbox" id="auto-fill-enabled" checked>
+            <span class="toggle-slider"></span>
+            Auto-Fill Forms
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="training-mode" checked>
+            <span class="toggle-slider"></span>
+            Training Mode (learn from corrections)
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="auto-detect" checked>
+            <span class="toggle-slider"></span>
+            Auto-Detect Forms on Page Load
+          </label>
+        </div>
+        <div class="form-group">
+          <label for="fill-delay">Fill Delay (ms)</label>
+          <input type="number" id="fill-delay" value="500" min="100" max="5000" step="100">
+        </div>
+        <div class="danger-zone">
+          <h3>Data Management</h3>
+          <button class="btn btn-danger" id="btn-export">Export Profile</button>
+          <button class="btn btn-secondary" id="btn-import">Import Profile</button>
+          <button class="btn btn-danger" id="btn-clear-training">Clear Domain Trained</button>
+          <button class="btn btn-danger" id="btn-clear-global">Clear Global Trained</button>
+          <button class="btn btn-danger" id="btn-clear-all-training">Clear All Training</button>
+          <button class="btn btn-danger" id="btn-reset">Reset All Data</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="options-footer">
+      <button class="btn btn-primary btn-lg" id="btn-save">Save Profile</button>
+    </footer>
+    <input type="file" id="import-file" accept=".json" style="display:none;">
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
